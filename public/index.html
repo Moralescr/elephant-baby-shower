@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Baby Shower de Madisson 🐘🎀</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Fondo limpio con nubes y destellos sutiles -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="cloud cloud-1">☁️</span>
+    <span class="cloud cloud-2">✨</span>
+    <span class="cloud cloud-3">☁️</span>
+    <span class="cloud cloud-4">🎈</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="elephant-mascot">
+        <img
+          src="/elefante-madisson.png"
+          alt="Elefantita con moño rosa del Baby Shower de Madisson"
+          class="elephant-hero-img"
+          fetchpriority="high"
+          width="152"
+          height="158"
+        >
+      </div>
+
+      <div>
+        <span class="badge-live">
+          <span class="pulse-dot" id="statusDot"></span>
+          <span id="statusText">Álbum en Vivo</span>
+        </span>
+      </div>
+
+      <h1>Baby Shower de <span class="highlight-name">Madisson</span></h1>
+      <p class="subtitle">¡Comparte tus fotos de este día tan especial y míralas aparecer en tiempo real! 🐘🎀</p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="openUploadBtn">
+          📸 Subir Fotos
+        </button>
+        <button type="button" class="btn btn-secondary" id="openQrBtn">
+          📱 Código QR para Invitados
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="Estadísticas y controles del álbum">
+      <div class="photo-counter">
+        <img src="/elefante-madisson.png" alt="" class="mini-elephant-avatar" width="28" height="29">
+        <span><strong id="photoCount">0</strong> recuerdos compartidos</span>
+      </div>
+      <div class="view-controls">
+        <button type="button" class="btn-chip" id="slideshowBtn">
+          ✨ Modo Presentación
+        </button>
+        <button type="button" class="btn-chip" id="openDownloadBtn">
+          📥 Descargar Álbum
+        </button>
+      </div>
+    </section>
+
+    <!-- Estado vacío -->
+    <section class="empty-state" id="emptyState">
+      <div class="empty-card">
+        <img src="/elefante-madisson.png" alt="Elefantita de Madisson" class="empty-elephant-img" width="110" height="115">
+        <h2>¡Sé el primero en subir fotos para Madisson!</h2>
+        <p>Escanea el código QR o toca el botón <strong>"Subir Fotos"</strong> (puedes elegir varias a la vez) para inaugurar el mural en tiempo real.</p>
+        <button type="button" class="btn btn-primary" id="emptyUploadBtn">
+          📸 Subir las Primeras Fotos
+        </button>
+      </div>
+    </section>
+
+    <!-- Cuadrícula de fotos en tiempo real -->
+    <section class="photo-grid" id="photoGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con mucho amor para la llegada de <strong>Madisson</strong> 🐘🎀</p>
+  </footer>
+
+  <!-- Modal 1: Subir fotos (soporte múltiple) -->
+  <dialog id="uploadDialog" closedby="any" aria-labelledby="uploadDialogTitle">
+    <div class="dialog-header">
+      <h2 id="uploadDialogTitle">📸 Nuevos Recuerdos para Madisson</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-close" aria-label="Cerrar ventana">✕</button>
+      </form>
+    </div>
+
+    <form id="uploadForm" class="upload-form">
+      <label class="file-dropzone" id="dropzone" for="photoInput">
+        <input type="file" id="photoInput" accept="image/*" multiple>
+        <div id="dropzonePlaceholder" class="dropzone-placeholder">
+          <span class="dropzone-icon">📷</span>
+          <span class="dropzone-title">Toca para elegir una o varias fotos</span>
+          <span class="dropzone-hint">Puedes seleccionar múltiples fotos de tu galería</span>
+        </div>
+      </label>
+
+      <!-- Vista previa múltiple -->
+      <div id="selectedPhotosSection" class="selected-photos-section" hidden>
+        <div class="selected-photos-header">
+          <span id="selectedCountBadge" class="selected-count-badge">0 fotos listas</span>
+          <button type="button" class="btn-text-clear" id="clearAllPhotosBtn">Limpiar todas</button>
+        </div>
+        <div id="multiPreviewGrid" class="multi-preview-grid"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="authorInput">Tu nombre o familia (opcional)</label>
+        <input type="text" id="authorInput" name="author" placeholder="Ej. Tía Laura, Familia Gómez... (opcional)" maxlength="50" autofocus>
+      </div>
+
+      <div class="form-field">
+        <label for="captionInput">Mensaje para Madisson (opcional)</label>
+        <textarea id="captionInput" name="caption" rows="2" placeholder="¡Te esperamos con mucha ilusión, pequeña Madisson! 🐘🎀" maxlength="220"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label class="frame-picker-title">
+          <span>🖼️ Marco decorativo de Elefantita</span>
+          <small class="frame-picker-hint">(Visible en el Modo Presentación)</small>
+        </label>
+        <div class="frame-selector" id="frameSelector" role="radiogroup" aria-label="Elegir marco de fotos">
+          <label class="frame-option is-selected">
+            <input type="radio" name="frameStyle" value="elephant-stars" checked>
+            <div class="frame-option-card">
+              <span class="frame-option-icon">⭐</span>
+              <span class="frame-option-name">Elefantita & Estrellas</span>
+            </div>
+          </label>
+          <label class="frame-option">
+            <input type="radio" name="frameStyle" value="elephant-balloons">
+            <div class="frame-option-card">
+              <span class="frame-option-icon">🎈</span>
+              <span class="frame-option-name">Globos de Fiesta</span>
+            </div>
+          </label>
+          <label class="frame-option">
+            <input type="radio" name="frameStyle" value="elephant-floral">
+            <div class="frame-option-card">
+              <span class="frame-option-icon">🎀</span>
+              <span class="frame-option-name">Moñito & Flores</span>
+            </div>
+          </label>
+          <label class="frame-option">
+            <input type="radio" name="frameStyle" value="elephant-clouds">
+            <div class="frame-option-card">
+              <span class="frame-option-icon">🌙</span>
+              <span class="frame-option-name">Nubes & Sueños</span>
+            </div>
+          </label>
+          <label class="frame-option">
+            <input type="radio" name="frameStyle" value="classic-pastel">
+            <div class="frame-option-card">
+              <span class="frame-option-icon">✨</span>
+              <span class="frame-option-name">Clásico Pastel</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <p class="form-error" id="uploadError" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancelUploadBtn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="submitUploadBtn">Publicar en Vivo ✨</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal 2: Código QR para invitados -->
+  <dialog id="qrDialog" closedby="any" aria-labelledby="qrDialogTitle">
+    <div class="dialog-header">
+      <h2 id="qrDialogTitle">📱 Escanea para Subir tus Fotos</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-close" aria-label="Cerrar código QR">✕</button>
+      </form>
+    </div>
+
+    <div class="qr-dialog-body">
+      <img src="/elefante-madisson.png" alt="Elefantita de Madisson" class="qr-elephant-img" fetchpriority="low" width="84" height="88">
+      <p class="qr-subtitle">Apunta con la cámara de tu celular para entrar al álbum en vivo del Baby Shower de <strong>Madisson</strong> 🐘🎀</p>
+      <div class="qr-box" id="qrContainer" aria-label="Código QR de acceso"></div>
+      <div class="qr-url-field">
+        <label for="qrUrlInput">Enlace del evento (editable si usas un dominio o túnel):</label>
+        <div class="qr-url-row">
+          <input type="url" id="qrUrlInput" spellcheck="false">
+          <button type="button" class="btn btn-secondary btn-sm" id="copyUrlBtn">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Modo Presentación (Con marco de elefantita, guirnalda y detalles mágicos) -->
+  <dialog id="lightboxDialog" closedby="any" aria-labelledby="lightboxAuthor">
+    <!-- Guirnalda festiva de banderines de baby shower -->
+    <div class="presentation-bunting" aria-hidden="true">
+      <span class="pennant p-pink"></span>
+      <span class="pennant p-gold"></span>
+      <span class="pennant p-cream"></span>
+      <span class="pennant p-rose"></span>
+      <span class="pennant p-mint"></span>
+      <span class="pennant p-pink"></span>
+      <span class="pennant p-gold"></span>
+      <span class="pennant p-cream"></span>
+      <span class="pennant p-rose"></span>
+      <span class="pennant p-mint"></span>
+      <span class="pennant p-pink"></span>
+      <span class="pennant p-gold"></span>
+      <span class="pennant p-cream"></span>
+      <span class="pennant p-rose"></span>
+    </div>
+
+    <!-- Elementos decorativos ambientales flotantes -->
+    <div class="presentation-ambient" aria-hidden="true">
+      <div class="ambient-item ambient-cloud-1">☁️</div>
+      <div class="ambient-item ambient-cloud-2">☁️</div>
+      <div class="ambient-item ambient-star-1">✨</div>
+      <div class="ambient-item ambient-star-2">⭐</div>
+      <div class="ambient-item ambient-star-3">✨</div>
+      <div class="ambient-item ambient-balloon-1">🎈</div>
+      <div class="ambient-item ambient-balloon-2">🎈</div>
+    </div>
+
+    <div class="lightbox-wrapper">
+      <div class="lightbox-topbar">
+        <span class="lightbox-badge" id="lightboxBadge">
+          <img src="/elefante-madisson.png" alt="" class="mini-elephant-avatar" fetchpriority="low" width="28" height="29">
+          <strong>Baby Shower de Madisson</strong>
+          <span class="badge-sparkle">✨ Álbum en Vivo</span>
+        </span>
+        <form method="dialog">
+          <button type="submit" class="icon-close" aria-label="Cerrar vista completa" autofocus>✕</button>
+        </form>
+      </div>
+
+      <div class="lightbox-body">
+        <div class="lightbox-image-Stage">
+          <div class="lightbox-blur-bg" id="lightboxBlurBg" aria-hidden="true"></div>
+
+          <!-- Marco decorativo alusivo a Elefantita (solo para modo presentación) -->
+          <div class="presentation-frame-box frame-theme-elephant-stars" id="presentationFrameBox">
+            <!-- Esquinas y cresta temática -->
+            <div class="frame-ornament frame-ornament-tl" aria-hidden="true"></div>
+            <div class="frame-ornament frame-ornament-tr" aria-hidden="true"></div>
+            <div class="frame-ornament frame-ornament-bl" aria-hidden="true"></div>
+            <div class="frame-ornament frame-ornament-br" aria-hidden="true"></div>
+            <div class="frame-top-crest" id="frameTopCrest" aria-hidden="true"></div>
+
+            <!-- Mascota Elefantita posada en el marco -->
+            <div class="frame-mascot-corner" id="frameMascotCorner" aria-hidden="true">
+              <img src="/elefante-madisson.png" alt="" class="frame-mascot-pic" width="80" height="84">
+            </div>
+
+            <!-- Listón decorativo inferior -->
+            <div class="frame-ribbon-tag" id="frameRibbonTag" aria-hidden="true">
+              <span id="frameRibbonText">Madisson 🐘🎀</span>
+            </div>
+
+            <img id="lightboxImg" src="" alt="Foto del Baby Shower" fetchpriority="low">
+          </div>
+        </div>
+
+        <!-- Panel lateral del Código QR (fuera de la foto para NO sobrelaparla) -->
+        <aside class="slideshow-qr-panel" id="slideshowQr" aria-label="Código QR para subir fotos">
+          <div class="slideshow-qr-header">
+            <img src="/elefante-madisson.png" alt="" class="mini-elephant-avatar" width="32" height="33">
+            <div class="slideshow-qr-title-wrap">
+              <strong>¡Sube tus fotos!</strong>
+              <span>Álbum en vivo 🐘🎀</span>
+            </div>
+          </div>
+          <div class="slideshow-qr-code" id="slideshowQrContainer"></div>
+          <p class="slideshow-qr-hint">Escanea con tu celular y sé parte de los recuerdos de Madisson</p>
+        </aside>
+      </div>
+
+      <div class="lightbox-meta">
+        <div class="presentation-meta-card">
+          <h2 id="lightboxAuthor"></h2>
+          <p id="lightboxCaption"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="prevPhotoBtn">← Anterior</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleAutoplayBtn">⏸ Pausar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="nextPhotoBtn">Siguiente →</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="fullscreenBtn">⛶ Pantalla Completa</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 4: Descargar Todas las Fotos (Protegido por contraseña) -->
+  <dialog id="downloadDialog" closedby="any" aria-labelledby="downloadDialogTitle">
+    <div class="dialog-header">
+      <h2 id="downloadDialogTitle">📥 Descargar Álbum Completo</h2>
+      <form method="dialog">
+        <button type="submit" class="icon-close" aria-label="Cerrar ventana">✕</button>
+      </form>
+    </div>
+
+    <form id="downloadForm" class="upload-form">
+      <div style="text-align: center; margin-bottom: 0.75rem;">
+        <img src="/elefante-madisson.png" alt="Madisson" class="empty-elephant-img" width="70" height="73" style="width: 70px; margin-bottom: 0.5rem;">
+        <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.4;">
+          Descarga un archivo <strong>ZIP</strong> con todas las fotos compartidas en el Baby Shower de <strong>Madisson</strong> 🐘🎀
+        </p>
+      </div>
+
+      <div class="form-field">
+        <label for="downloadPasswordInput">Contraseña de descarga</label>
+        <input type="password" id="downloadPasswordInput" placeholder="Ingresa la contraseña..." autocomplete="current-password" required>
+      </div>
+
+      <p class="form-error" id="downloadError" hidden></p>
+      <p class="form-success" id="downloadSuccess" hidden style="color: #27ae60; font-size: 0.88rem; font-weight: 600; text-align: center; margin-top: 0.25rem;"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="cancelDownloadBtn">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="submitDownloadBtn">Descargar ZIP 📥</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/qrcode.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "baby-shower-madisson",
+  "version": "1.1.0",
+  "description": "Álbum fotográfico en tiempo real con código QR y subida múltiple para el Baby Shower de Madisson",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
+

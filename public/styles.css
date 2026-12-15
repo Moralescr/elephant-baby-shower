@@ -1,0 +1,2000 @@
+:root {
+  --bg-cream: #fff9fb;
+  --bg-soft-pink: #fdebf3;
+  --card-bg: #ffffff;
+  --elephant-gray: #7b8798;
+  --elephant-light: #e6ebf2;
+  --pink-primary: #e76f9b;
+  --pink-hover: #d45684;
+  --pink-pastel: #fad2e1;
+  --lavender-soft: #eee5f8;
+  --text-main: #3d3442;
+  --text-muted: #766b7c;
+  --border-soft: #f3dce6;
+  --shadow-card: 0 12px 30px rgba(212, 128, 162, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, var(--bg-soft-pink) 0%, var(--bg-cream) 65%);
+  color: var(--text-main);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* Floating decorative clouds & subtle hints */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.35;
+  animation: floatSlow 9s ease-in-out infinite alternate;
+}
+
+.cloud-1 { top: 6%; left: 7%; font-size: 2.6rem; }
+.cloud-2 { top: 14%; right: 10%; animation-delay: -2s; }
+.cloud-3 { top: 45%; left: 4%; font-size: 2.2rem; animation-delay: -4s; }
+.cloud-4 { top: 28%; right: 6%; font-size: 2.4rem; animation-delay: -6s; }
+
+@keyframes floatSlow {
+  from { transform: translateY(0px) rotate(-2deg); }
+  to { transform: translateY(-14px) rotate(3deg); }
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2.2rem 1.25rem 1.75rem;
+}
+
+.hero-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.elephant-mascot {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 68%, #fff0f6 100%);
+  border: 3.5px solid var(--pink-pastel);
+  box-shadow: 0 12px 30px rgba(231, 111, 155, 0.22);
+  margin-bottom: 0.85rem;
+  animation: gentleBounce 4s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.elephant-hero-img {
+  width: 152px;
+  height: 158px;
+  max-width: 82%;
+  max-height: 82%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 12px rgba(231, 111, 155, 0.16));
+}
+
+.mini-elephant-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1.5px solid var(--pink-pastel);
+  padding: 2px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.empty-elephant-img {
+  width: 110px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 0.65rem;
+  display: block;
+  filter: drop-shadow(0 6px 16px rgba(231, 111, 155, 0.18));
+}
+
+.qr-elephant-img {
+  width: 84px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(231, 111, 155, 0.15));
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pink-primary);
+  box-shadow: 0 4px 12px rgba(231, 111, 155, 0.1);
+  margin-bottom: 0.75rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2);
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.highlight-name {
+  background: linear-gradient(135deg, #e76f9b, #b57edc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto 1.4rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 0.78rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-primary), #ec87ad);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(231, 111, 155, 0.32);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--pink-hover), var(--pink-primary));
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.btn-secondary:hover {
+  border-color: var(--pink-pastel);
+  background: #fff5f9;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--elephant-light);
+  color: var(--text-main);
+}
+
+.btn-sm {
+  padding: 0.48rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+.btn-chip {
+  background: var(--lavender-soft);
+  color: #5b437a;
+  border: 1px solid #dfd0f2;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-chip:hover {
+  background: #e4d4f7;
+}
+
+/* Main Container */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+  flex: 1;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 1.5rem;
+}
+
+.view-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.photo-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.photo-counter strong {
+  color: var(--pink-primary);
+  font-size: 1.1rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.empty-card {
+  max-width: 460px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 2px dashed var(--pink-pastel);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.empty-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.empty-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Photo Grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 1.35rem;
+}
+
+.photo-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(212, 128, 162, 0.2);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.photo-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4;
+  background: var(--elephant-light);
+  overflow: hidden;
+}
+
+.photo-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover .photo-img-wrap img {
+  transform: scale(1.04);
+}
+
+.photo-body {
+  padding: 0.95rem 1.1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.photo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.photo-author {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.photo-time {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.photo-caption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
+/* Native Modal Dialogs (Following modern-web-guidance) */
+dialog {
+  margin: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  width: min(92vw, 500px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 24px 60px rgba(61, 52, 66, 0.25);
+}
+
+/* MANDATORY: Prevent scroll gestures inside the modal or over the backdrop from chaining to the page */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(54, 41, 61, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dialog-header h2 {
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+
+.icon-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: var(--elephant-light);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-close:hover {
+  background: var(--pink-pastel);
+}
+
+/* Upload Form & Multi-Photo Preview */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.file-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  border: 2px dashed var(--pink-primary);
+  border-radius: var(--radius-md);
+  background: var(--bg-cream);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: center;
+  padding: 0.9rem;
+  transition: background 0.15s ease;
+}
+
+.file-dropzone:hover {
+  background: var(--bg-soft-pink);
+}
+
+.file-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropzone-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dropzone-icon {
+  font-size: 2rem;
+}
+
+.dropzone-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dropzone-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.selected-photos-section {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.selected-photos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.selected-count-badge {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pink-primary);
+  background: var(--bg-soft-pink);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.btn-text-clear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-text-clear:hover {
+  color: #c0392b;
+}
+
+.multi-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 0.55rem;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.preview-thumb-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--pink-pastel);
+  background: #ffffff;
+}
+
+.preview-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.remove-thumb-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(61, 52, 66, 0.78);
+  color: #ffffff;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-thumb-btn:hover {
+  background: #c0392b;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea,
+.qr-url-row input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.qr-url-row input:focus {
+  outline: 2px solid var(--pink-primary);
+  border-color: transparent;
+}
+
+.form-error {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+/* Selector de marcos en formulario de subida */
+.frame-picker-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.frame-picker-hint {
+  font-size: 0.76rem;
+  color: var(--pink-primary);
+  font-weight: 500;
+}
+
+.frame-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.45rem;
+}
+
+.frame-option {
+  --frame-opt-bg: #ffffff;
+  --frame-opt-border: var(--border-soft);
+  --frame-opt-shadow: none;
+  cursor: pointer;
+  display: block;
+  position: relative;
+}
+
+.frame-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-option-card {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border: 1.5px solid var(--frame-opt-border);
+  border-radius: 12px;
+  background: var(--frame-opt-bg);
+  box-shadow: var(--frame-opt-shadow);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.frame-option:hover:not(:has(input:checked)) .frame-option-card {
+  --frame-opt-border: var(--pink-pastel);
+  --frame-opt-bg: #fff8fa;
+}
+
+.frame-option:has(input:checked) {
+  --frame-opt-border: var(--pink-primary);
+  --frame-opt-bg: var(--bg-soft-pink);
+  --frame-opt-shadow: 0 4px 12px rgba(231, 111, 155, 0.2);
+}
+
+@supports not selector(:has(*)) {
+  .frame-option.is-selected {
+    --frame-opt-border: var(--pink-primary);
+    --frame-opt-bg: var(--bg-soft-pink);
+    --frame-opt-shadow: 0 4px 12px rgba(231, 111, 155, 0.2);
+  }
+}
+
+.frame-option-icon {
+  font-size: 1.1rem;
+}
+
+.frame-option-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+/* QR Dialog */
+.qr-dialog-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+.qr-subtitle {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.qr-box {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--pink-pastel);
+  box-shadow: 0 8px 24px rgba(231, 111, 155, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  min-height: 220px;
+}
+
+.qr-box svg {
+  width: 210px;
+  height: 210px;
+  display: block;
+}
+
+.qr-url-field {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.qr-url-field label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.qr-url-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Lightbox Dialog (Sin bordes negros, con marcos temáticos y detalles festivos) */
+#lightboxDialog {
+  width: min(95vw, 780px);
+  padding: 1.2rem;
+}
+
+.lightbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lightbox-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--pink-primary);
+  font-size: 0.95rem;
+  background: #ffffff;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--pink-pastel);
+  box-shadow: 0 4px 14px rgba(231, 111, 155, 0.12);
+}
+
+.badge-sparkle {
+  font-size: 0.8rem;
+  color: #cca062;
+  font-weight: 600;
+}
+
+/* Guirnalda festiva de banderines en Modo Presentación */
+.presentation-bunting {
+  display: none;
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-bunting,
+#lightboxDialog:fullscreen .presentation-bunting,
+#lightboxDialog:-webkit-full-screen .presentation-bunting {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 20;
+  border-bottom: 2px dashed rgba(231, 111, 155, 0.35);
+}
+
+.pennant {
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  transform-origin: top center;
+  animation: pennantSway 3.2s ease-in-out infinite alternate;
+}
+
+.p-pink { border-top: 22px solid #f6a5c2; }
+.p-gold { border-top: 22px solid #f5cf82; animation-delay: 0.5s; }
+.p-cream { border-top: 22px solid #fff2e0; animation-delay: 1s; }
+.p-rose { border-top: 22px solid #e7739e; animation-delay: 1.5s; }
+.p-mint { border-top: 22px solid #c4e7c7; animation-delay: 2s; }
+
+@keyframes pennantSway {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+
+/* Elementos ambientales flotantes */
+.presentation-ambient {
+  display: none;
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-ambient,
+#lightboxDialog:fullscreen .presentation-ambient,
+#lightboxDialog:-webkit-full-screen .presentation-ambient {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.ambient-item {
+  position: absolute;
+  user-select: none;
+  opacity: 0.85;
+}
+
+.ambient-cloud-1 {
+  top: 60px;
+  left: 30px;
+  font-size: 2.4rem;
+  animation: floatCloud 7s ease-in-out infinite alternate;
+}
+
+.ambient-cloud-2 {
+  top: 80px;
+  right: 280px;
+  font-size: 2rem;
+  animation: floatCloud 8.5s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-star-1 {
+  top: 130px;
+  left: 70px;
+  font-size: 1.5rem;
+  animation: starTwinkle 2.8s ease-in-out infinite alternate;
+}
+
+.ambient-star-2 {
+  bottom: 120px;
+  left: 40px;
+  font-size: 1.6rem;
+  animation: starTwinkle 3.4s ease-in-out infinite alternate;
+}
+
+.ambient-star-3 {
+  top: 140px;
+  right: 40px;
+  font-size: 1.3rem;
+  animation: starTwinkle 2.5s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-balloon-1 {
+  bottom: 70px;
+  right: 290px;
+  font-size: 2.2rem;
+  animation: floatBalloon 5s ease-in-out infinite alternate;
+}
+
+.ambient-balloon-2 {
+  bottom: 80px;
+  left: 20px;
+  font-size: 2rem;
+  animation: floatBalloon 5.8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatCloud {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(10px) translateX(8px); }
+}
+
+@keyframes floatBalloon {
+  0% { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-14px) rotate(4deg); }
+}
+
+@keyframes starTwinkle {
+  0% { opacity: 0.45; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+}
+
+/* Visor y Stage */
+.lightbox-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lightbox-image-Stage {
+  position: relative;
+  background: radial-gradient(ellipse at center, #FFF5F9 0%, #FDE4EE 55%, #F8C8D9 100%);
+  border: 2px solid var(--pink-pastel);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  max-height: 65vh;
+}
+
+/* Resplandor suave difuminado de la misma foto */
+.lightbox-blur-bg {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) saturate(1.2);
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Contenedor de foto: limpio y natural en vista individual */
+.presentation-frame-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  outline: none;
+  z-index: 2;
+  transition: all 0.35s ease;
+}
+
+.presentation-frame-box img#lightboxImg {
+  position: relative;
+  z-index: 2;
+  max-width: 95%;
+  max-height: 63vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(231, 111, 155, 0.2);
+}
+
+/* En vista individual normal, los adornos temáticos están completamente ocultos */
+.frame-mascot-corner,
+.frame-ribbon-tag,
+.frame-top-crest,
+.frame-ornament {
+  display: none;
+}
+
+/* ============================================================
+   ACTIVACIÓN DE MARCO EXCLUSIVO EN MODO PRESENTACIÓN
+   ============================================================ */
+#lightboxDialog.is-presentation-fullscreen .presentation-frame-box,
+#lightboxDialog:fullscreen .presentation-frame-box,
+#lightboxDialog:-webkit-full-screen .presentation-frame-box {
+  max-width: 98%;
+  max-height: 96%;
+  padding: 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgba(212, 128, 162, 0.32), 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-frame-box img#lightboxImg,
+#lightboxDialog:fullscreen .presentation-frame-box img#lightboxImg,
+#lightboxDialog:-webkit-full-screen .presentation-frame-box img#lightboxImg {
+  max-width: 100%;
+  max-height: calc(72vh - 32px);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Mascota Elefantita visible SOLO en Modo Presentación */
+#lightboxDialog.is-presentation-fullscreen .frame-mascot-corner,
+#lightboxDialog:fullscreen .frame-mascot-corner,
+#lightboxDialog:-webkit-full-screen .frame-mascot-corner {
+  display: block;
+  position: absolute;
+  bottom: -18px;
+  right: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: mascotGentleBounce 3.6s ease-in-out infinite alternate;
+}
+
+.frame-mascot-pic {
+  width: 82px;
+  height: 86px;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(212, 128, 162, 0.45));
+}
+
+@keyframes mascotGentleBounce {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-1deg); }
+}
+
+/* Listón decorativo inferior visible SOLO en Modo Presentación */
+#lightboxDialog.is-presentation-fullscreen .frame-ribbon-tag,
+#lightboxDialog:fullscreen .frame-ribbon-tag,
+#lightboxDialog:-webkit-full-screen .frame-ribbon-tag {
+  display: block;
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 11;
+  pointer-events: none;
+  background: linear-gradient(135deg, #f78bb2 0%, #e86395 100%);
+  color: #ffffff;
+  padding: 0.28rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid #fff5f8;
+  box-shadow: 0 6px 18px rgba(232, 99, 149, 0.38);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Cresta decorativa superior visible SOLO en Modo Presentación */
+#lightboxDialog.is-presentation-fullscreen .frame-top-crest,
+#lightboxDialog:fullscreen .frame-top-crest,
+#lightboxDialog:-webkit-full-screen .frame-top-crest {
+  display: block;
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  background: #ffffff;
+  border: 1.5px solid var(--pink-pastel);
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 12px rgba(231, 111, 155, 0.2);
+  white-space: nowrap;
+}
+
+/* Esquinas ornamentales visibles SOLO en Modo Presentación */
+#lightboxDialog.is-presentation-fullscreen .frame-ornament,
+#lightboxDialog:fullscreen .frame-ornament,
+#lightboxDialog:-webkit-full-screen .frame-ornament {
+  display: block;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  z-index: 8;
+  pointer-events: none;
+}
+.frame-ornament-tl { top: -6px; left: -6px; }
+.frame-ornament-tr { top: -6px; right: -6px; }
+.frame-ornament-bl { bottom: -6px; left: -6px; }
+.frame-ornament-br { bottom: -6px; right: -6px; }
+
+/* Temas específicos de marcos activos SOLO en Modo Presentación */
+/* 1. Elefantita & Estrellas */
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-stars,
+#lightboxDialog:fullscreen .frame-theme-elephant-stars,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-stars {
+  background: linear-gradient(135deg, #fff9fb 0%, #ffe9f2 50%, #fff4f8 100%);
+  border: 4px solid #f6b5cc;
+  outline: 2px dashed #fcd3e1;
+  outline-offset: -9px;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-stars .frame-ornament::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-stars .frame-ornament::before,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-stars .frame-ornament::before {
+  content: '⭐';
+  font-size: 0.95rem;
+}
+
+/* 2. Globos de Fiesta */
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-balloons {
+  background: linear-gradient(135deg, #fffcf5 0%, #ffedf4 50%, #f0f7ff 100%);
+  border: 4px solid #f7bf87;
+  outline: 2px dashed #f896b8;
+  outline-offset: -9px;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons .frame-ribbon-tag,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons .frame-ribbon-tag,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-balloons .frame-ribbon-tag {
+  background: linear-gradient(135deg, #f59e6b 0%, #e86395 100%);
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons .frame-ornament-tl::before,
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons .frame-ornament-tr::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons .frame-ornament-tl::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons .frame-ornament-tr::before {
+  content: '🎈';
+  font-size: 1rem;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons .frame-ornament-bl::before,
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-balloons .frame-ornament-br::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons .frame-ornament-bl::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-balloons .frame-ornament-br::before {
+  content: '🎉';
+  font-size: 0.9rem;
+}
+
+/* 3. Moñito & Flores */
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-floral,
+#lightboxDialog:fullscreen .frame-theme-elephant-floral,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-floral {
+  background: linear-gradient(135deg, #fff6f9 0%, #fedde7 50%, #fff9fc 100%);
+  border: 4px solid #f29bbd;
+  box-shadow: 0 18px 46px rgba(242, 155, 189, 0.4), inset 0 0 14px rgba(242, 155, 189, 0.25);
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-floral .frame-ornament::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-floral .frame-ornament::before,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-floral .frame-ornament::before {
+  content: '🌸';
+  font-size: 1rem;
+}
+
+/* 4. Nubes & Sueños */
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-clouds {
+  background: linear-gradient(135deg, #f2f9ff 0%, #fef2f7 50%, #ebf5fc 100%);
+  border: 4px solid #bde0fe;
+  outline: 2px dotted #ffcbf2;
+  outline-offset: -9px;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds .frame-ribbon-tag,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds .frame-ribbon-tag,
+#lightboxDialog:-webkit-full-screen .frame-theme-elephant-clouds .frame-ribbon-tag {
+  background: linear-gradient(135deg, #78a6db 0%, #d87bb0 100%);
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds .frame-ornament-tl::before,
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds .frame-ornament-tr::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds .frame-ornament-tl::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds .frame-ornament-tr::before {
+  content: '☁️';
+  font-size: 1.1rem;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds .frame-ornament-bl::before,
+#lightboxDialog.is-presentation-fullscreen .frame-theme-elephant-clouds .frame-ornament-br::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds .frame-ornament-bl::before,
+#lightboxDialog:fullscreen .frame-theme-elephant-clouds .frame-ornament-br::before {
+  content: '✨';
+  font-size: 0.95rem;
+}
+
+/* 5. Clásico Pastel Dorado */
+#lightboxDialog.is-presentation-fullscreen .frame-theme-classic-pastel,
+#lightboxDialog:fullscreen .frame-theme-classic-pastel,
+#lightboxDialog:-webkit-full-screen .frame-theme-classic-pastel {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf5 50%, #fff8fa 100%);
+  border: 4px solid #e5c38c;
+  outline: 2px solid #f3a9c6;
+  outline-offset: -8px;
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-classic-pastel .frame-ribbon-tag,
+#lightboxDialog:fullscreen .frame-theme-classic-pastel .frame-ribbon-tag,
+#lightboxDialog:-webkit-full-screen .frame-theme-classic-pastel .frame-ribbon-tag {
+  background: linear-gradient(135deg, #cca062 0%, #d47b9f 100%);
+}
+#lightboxDialog.is-presentation-fullscreen .frame-theme-classic-pastel .frame-ornament::before,
+#lightboxDialog:fullscreen .frame-theme-classic-pastel .frame-ornament::before,
+#lightboxDialog:-webkit-full-screen .frame-theme-classic-pastel .frame-ornament::before {
+  content: '✨';
+  font-size: 1rem;
+}
+
+/* En vista normal individual se oculta el panel lateral QR */
+.slideshow-qr-panel {
+  display: none;
+}
+
+.lightbox-meta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Tarjeta de autor y mensaje: limpia en vista individual, decorada en presentación */
+.presentation-meta-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-meta-card,
+#lightboxDialog:fullscreen .presentation-meta-card,
+#lightboxDialog:-webkit-full-screen .presentation-meta-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--pink-pastel);
+  border-radius: 16px;
+  padding: 0.65rem 1.4rem;
+  box-shadow: 0 8px 24px rgba(212, 128, 162, 0.16);
+  max-width: min(90vw, 680px);
+}
+
+.presentation-meta-card h2 {
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.presentation-meta-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
+/* ============================================================
+   MODO PRESENTACIÓN EN PANTALLA COMPLETA
+   Garantizado con clase .is-presentation-fullscreen y API nativa
+   ============================================================ */
+#lightboxDialog.is-presentation-fullscreen,
+#lightboxDialog:fullscreen,
+#lightboxDialog:-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  width: 100dvw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-width: 100dvw !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 1.4rem 2.2rem 1.1rem !important;
+  border-radius: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  background-color: #fde8f1 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 235, 243, 0.92) 45%, rgba(249, 203, 222, 0.88) 85%, #f4abc9 100%),
+    radial-gradient(circle, rgba(231, 111, 155, 0.18) 2px, transparent 2px),
+    radial-gradient(circle, rgba(245, 194, 110, 0.22) 2.5px, transparent 2.5px) !important;
+  background-size: 100% 100%, 34px 34px, 68px 68px !important;
+  background-position: 0 0, 0 0, 17px 17px !important;
+  box-sizing: border-box !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#lightboxDialog.is-presentation-fullscreen::backdrop,
+#lightboxDialog:fullscreen::backdrop {
+  background: var(--bg-soft-pink);
+}
+
+#lightboxDialog.is-presentation-fullscreen .lightbox-wrapper,
+#lightboxDialog:fullscreen .lightbox-wrapper,
+#lightboxDialog:-webkit-full-screen .lightbox-wrapper {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 5;
+}
+
+/* En presentación: FOTO (izquierda) + QR (derecha, 100% separado para NO tapar la foto) */
+#lightboxDialog.is-presentation-fullscreen .lightbox-body,
+#lightboxDialog:fullscreen .lightbox-body,
+#lightboxDialog:-webkit-full-screen .lightbox-body {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+#lightboxDialog.is-presentation-fullscreen .lightbox-image-Stage,
+#lightboxDialog:fullscreen .lightbox-image-Stage,
+#lightboxDialog:-webkit-full-screen .lightbox-image-Stage {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding: 20px;
+  overflow: visible;
+  background: transparent;
+  border-color: rgba(231, 111, 155, 0.2);
+  container-type: size;
+}
+
+#lightboxDialog.is-presentation-fullscreen .lightbox-blur-bg,
+#lightboxDialog:fullscreen .lightbox-blur-bg,
+#lightboxDialog:-webkit-full-screen .lightbox-blur-bg {
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-frame-box,
+#lightboxDialog:fullscreen .presentation-frame-box,
+#lightboxDialog:-webkit-full-screen .presentation-frame-box {
+  width: fit-content;
+  height: fit-content;
+  max-width: 96%;
+  max-height: 94%;
+  padding: 15px;
+}
+
+#lightboxDialog.is-presentation-fullscreen .presentation-frame-box img#lightboxImg,
+#lightboxDialog:fullscreen .presentation-frame-box img#lightboxImg,
+#lightboxDialog:-webkit-full-screen .presentation-frame-box img#lightboxImg {
+  width: auto;
+  height: auto;
+  max-width: min(72vw, 100%);
+  max-height: calc(68dvh - 36px);
+  object-fit: contain;
+}
+
+@supports (container-type: size) {
+  #lightboxDialog.is-presentation-fullscreen .presentation-frame-box img#lightboxImg,
+  #lightboxDialog:fullscreen .presentation-frame-box img#lightboxImg,
+  #lightboxDialog:-webkit-full-screen .presentation-frame-box img#lightboxImg {
+    max-width: calc(100cqw - 56px);
+    max-height: calc(100cqh - 56px);
+  }
+}
+
+/* Panel QR al lado de la foto (Cero sobrelape) */
+#lightboxDialog.is-presentation-fullscreen .slideshow-qr-panel,
+#lightboxDialog:fullscreen .slideshow-qr-panel,
+#lightboxDialog:-webkit-full-screen .slideshow-qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 260px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 2.5px solid var(--pink-pastel);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.1rem;
+  box-shadow: 0 12px 32px rgba(231, 111, 155, 0.16);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.slideshow-qr-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.slideshow-qr-title-wrap strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.slideshow-qr-title-wrap span {
+  font-size: 0.78rem;
+  color: var(--pink-primary);
+  font-weight: 600;
+}
+
+.slideshow-qr-code {
+  background: #ffffff;
+  padding: 0.4rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slideshow-qr-code svg {
+  width: 165px;
+  height: 165px;
+  display: block;
+}
+
+.slideshow-qr-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* ============================================================
+   ADAPTACIÓN INTEGRAL PARA DISPOSITIVOS MÓVILES Y TABLETS
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Hero y cabecera principal */
+  .hero {
+    padding: 1.35rem 1rem 1.15rem;
+  }
+
+  .elephant-mascot {
+    width: 142px;
+    height: 142px;
+    margin-bottom: 0.65rem;
+  }
+
+  .elephant-hero-img {
+    width: 114px;
+    height: 118px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.6rem, 6.5vw, 2.2rem);
+  }
+
+  .subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 1.05rem;
+    padding: 0 0.25rem;
+  }
+
+  .hero-actions {
+    gap: 0.55rem;
+  }
+
+  .hero-actions .btn {
+    padding: 0.7rem 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  /* Contenedor y barra de herramientas */
+  .container {
+    padding: 0 0.85rem 2.25rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .photo-counter {
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .view-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .view-controls .btn-chip {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 0.52rem 0.6rem;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Cuadrícula de fotos de 2 columnas en móvil */
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .photo-card {
+    border-radius: 16px;
+  }
+
+  .photo-body {
+    padding: 0.65rem 0.7rem 0.75rem;
+    gap: 0.2rem;
+  }
+
+  .photo-header {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .photo-author {
+    font-size: 0.82rem;
+    gap: 0.28rem;
+  }
+
+  .photo-author .mini-elephant-avatar {
+    width: 20px;
+    height: 20px;
+  }
+
+  .photo-time {
+    font-size: 0.68rem;
+  }
+
+  .photo-caption {
+    font-size: 0.78rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: clip;
+  }
+
+  /* Modales en móvil */
+  dialog {
+    width: 94vw;
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+
+  .dialog-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .dialog-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .file-dropzone {
+    padding: 1rem 0.75rem;
+  }
+
+  .dropzone-icon {
+    font-size: 1.65rem;
+  }
+
+  .dropzone-title {
+    font-size: 0.9rem;
+  }
+
+  .frame-selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .frame-option:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .frame-option-card {
+    padding: 0.45rem 0.55rem;
+    justify-content: center;
+  }
+
+  /* Vista individual de foto en móvil (sin modo presentación) */
+  #lightboxDialog:not(.is-presentation-fullscreen) {
+    width: 95vw;
+    padding: 0.9rem;
+  }
+
+  #lightboxDialog:not(.is-presentation-fullscreen) .lightbox-image-Stage {
+    min-height: 220px;
+    max-height: 56dvh;
+  }
+
+  #lightboxDialog:not(.is-presentation-fullscreen) .presentation-frame-box img#lightboxImg {
+    max-height: 54dvh;
+  }
+
+  /* ==========================================================
+     MODO PRESENTACIÓN EN CELULAR (VERTICAL)
+     Diseño equilibrado donde la foto y su marco son protagonistas
+     ========================================================== */
+  #lightboxDialog.is-presentation-fullscreen,
+  #lightboxDialog:fullscreen,
+  #lightboxDialog:-webkit-full-screen {
+    padding: max(0.65rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.6rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left)) !important;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .presentation-bunting,
+  #lightboxDialog:fullscreen .presentation-bunting,
+  #lightboxDialog:-webkit-full-screen .presentation-bunting {
+    height: 18px;
+  }
+
+  .pennant {
+    border-left-width: 9px;
+    border-right-width: 9px;
+  }
+
+  .p-pink, .p-gold, .p-cream, .p-rose, .p-mint {
+    border-top-width: 15px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-wrapper,
+  #lightboxDialog:fullscreen .lightbox-wrapper,
+  #lightboxDialog:-webkit-full-screen .lightbox-wrapper {
+    gap: 0.45rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-topbar,
+  #lightboxDialog:fullscreen .lightbox-topbar,
+  #lightboxDialog:-webkit-full-screen .lightbox-topbar {
+    gap: 0.4rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-badge,
+  #lightboxDialog:fullscreen .lightbox-badge,
+  #lightboxDialog:-webkit-full-screen .lightbox-badge {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-badge .mini-elephant-avatar,
+  #lightboxDialog:fullscreen .lightbox-badge .mini-elephant-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-body,
+  #lightboxDialog:fullscreen .lightbox-body,
+  #lightboxDialog:-webkit-full-screen .lightbox-body {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-image-Stage,
+  #lightboxDialog:fullscreen .lightbox-image-Stage,
+  #lightboxDialog:-webkit-full-screen .lightbox-image-Stage {
+    padding: 16px 12px 18px;
+    border-radius: 14px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .presentation-frame-box,
+  #lightboxDialog:fullscreen .presentation-frame-box,
+  #lightboxDialog:-webkit-full-screen .presentation-frame-box {
+    padding: 9px;
+    border-radius: 15px;
+    border-width: 3px;
+    outline-offset: -6px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .presentation-frame-box img#lightboxImg,
+  #lightboxDialog:fullscreen .presentation-frame-box img#lightboxImg,
+  #lightboxDialog:-webkit-full-screen .presentation-frame-box img#lightboxImg {
+    max-width: calc(92vw - 36px);
+    max-height: calc(48dvh - 28px);
+    border-radius: 9px;
+  }
+
+  @supports (container-type: size) {
+    #lightboxDialog.is-presentation-fullscreen .presentation-frame-box img#lightboxImg,
+    #lightboxDialog:fullscreen .presentation-frame-box img#lightboxImg,
+    #lightboxDialog:-webkit-full-screen .presentation-frame-box img#lightboxImg {
+      max-width: calc(100cqw - 38px);
+      max-height: calc(100cqh - 44px);
+    }
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .frame-top-crest,
+  #lightboxDialog:fullscreen .frame-top-crest,
+  #lightboxDialog:-webkit-full-screen .frame-top-crest {
+    top: -12px;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.6rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .frame-mascot-corner,
+  #lightboxDialog:fullscreen .frame-mascot-corner,
+  #lightboxDialog:-webkit-full-screen .frame-mascot-corner {
+    bottom: -12px;
+    right: -11px;
+  }
+
+  .frame-mascot-pic {
+    width: 50px;
+    height: 52px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .frame-ribbon-tag,
+  #lightboxDialog:fullscreen .frame-ribbon-tag,
+  #lightboxDialog:-webkit-full-screen .frame-ribbon-tag {
+    font-size: 0.7rem;
+    padding: 0.16rem 0.75rem;
+    bottom: -10px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .frame-ornament,
+  #lightboxDialog:fullscreen .frame-ornament,
+  #lightboxDialog:-webkit-full-screen .frame-ornament {
+    width: 18px;
+    height: 18px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .frame-ornament::before,
+  #lightboxDialog:fullscreen .frame-ornament::before {
+    font-size: 0.78rem !important;
+  }
+
+  /* Barra QR compacta en móvil (Grid de 2 columnas sin texto aplastado) */
+  #lightboxDialog.is-presentation-fullscreen .slideshow-qr-panel,
+  #lightboxDialog:fullscreen .slideshow-qr-panel,
+  #lightboxDialog:-webkit-full-screen .slideshow-qr-panel {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "qr header"
+      "qr hint";
+    align-items: center;
+    column-gap: 0.7rem;
+    row-gap: 0.15rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    border-width: 1.5px;
+    text-align: left;
+  }
+
+  .slideshow-qr-code {
+    grid-area: qr;
+    padding: 0.25rem;
+    border-radius: 8px;
+  }
+
+  .slideshow-qr-code svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .slideshow-qr-header {
+    grid-area: header;
+    gap: 0.4rem;
+  }
+
+  .slideshow-qr-header .mini-elephant-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .slideshow-qr-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .slideshow-qr-title-wrap strong {
+    font-size: 0.84rem;
+  }
+
+  .slideshow-qr-title-wrap span {
+    font-size: 0.72rem;
+  }
+
+  .slideshow-qr-hint {
+    grid-area: hint;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  /* Tarjeta de dedicatoria y controles compactos en móvil */
+  #lightboxDialog.is-presentation-fullscreen .lightbox-meta,
+  #lightboxDialog:fullscreen .lightbox-meta,
+  #lightboxDialog:-webkit-full-screen .lightbox-meta {
+    gap: 0.35rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .presentation-meta-card,
+  #lightboxDialog:fullscreen .presentation-meta-card,
+  #lightboxDialog:-webkit-full-screen .presentation-meta-card {
+    padding: 0.4rem 0.85rem;
+    border-radius: 12px;
+    border-width: 1.5px;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.12rem;
+  }
+
+  .presentation-meta-card h2 {
+    font-size: 0.94rem;
+  }
+
+  .presentation-meta-card p {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: clip;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-controls,
+  #lightboxDialog:fullscreen .lightbox-controls,
+  #lightboxDialog:-webkit-full-screen .lightbox-controls {
+    gap: 0.35rem;
+    margin-top: 0.1rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-controls .btn-sm,
+  #lightboxDialog:fullscreen .lightbox-controls .btn-sm,
+  #lightboxDialog:-webkit-full-screen .lightbox-controls .btn-sm {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.75rem;
+    flex: 1 1 auto;
+  }
+
+  .presentation-ambient {
+    opacity: 0.35;
+  }
+
+  .ambient-cloud-1,
+  .ambient-cloud-2 {
+    font-size: 1.5rem;
+  }
+
+  .ambient-balloon-1,
+  .ambient-balloon-2 {
+    font-size: 1.35rem;
+  }
+}
+
+/* Pantallas muy pequeñas (<= 420px) */
+@media (max-width: 420px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .badge-sparkle {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modo Presentación en Celular Horizontal (Landscape) */
+@media (max-height: 540px) and (orientation: landscape) {
+  #lightboxDialog.is-presentation-fullscreen,
+  #lightboxDialog:fullscreen,
+  #lightboxDialog:-webkit-full-screen {
+    padding: 0.45rem 0.9rem !important;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-wrapper,
+  #lightboxDialog:fullscreen .lightbox-wrapper {
+    gap: 0.35rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-body,
+  #lightboxDialog:fullscreen .lightbox-body {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .slideshow-qr-panel,
+  #lightboxDialog:fullscreen .slideshow-qr-panel {
+    width: 155px;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    gap: 0.35rem;
+    text-align: center;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .slideshow-qr-code svg,
+  #lightboxDialog:fullscreen .slideshow-qr-code svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-meta,
+  #lightboxDialog:fullscreen .lightbox-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .presentation-meta-card,
+  #lightboxDialog:fullscreen .presentation-meta-card {
+    margin: 0;
+    text-align: left;
+    padding: 0.3rem 0.75rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  #lightboxDialog.is-presentation-fullscreen .lightbox-controls,
+  #lightboxDialog:fullscreen .lightbox-controls {
+    margin-top: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
